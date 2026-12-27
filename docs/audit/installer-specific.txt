@@ -1,0 +1,27 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.29
+Configuration: phpunit.xml
+
+Time: 00:02.770, Memory: 48.50 MB
+
+Installer Security (Tests\Feature\InstallerSecurity)
+ ✔ Welcome and admin identity cannot authorize a browser
+ ✔ Approval is bound to one session and revocable
+ ✔ Expiry discards the old wizard and database state
+ ✔ Invalid connection data is never flashed
+ ✔ Recovery requires approval and preserves pending state
+ ✔ Installed marker is authoritative across methods and sessions
+ ✔ Commit rechecks approval inside mutex before connecting
+
+My Sql Install (Tests\Feature\MySqlInstall)
+ ✔ Fresh install
+
+Pharmacy (Tests\Feature\Pharmacy)
+ ✔ Installer
+ ✔ Interrupted install and requirements
+
+Release (Tests\Feature\Release)
+ ✔ Concurrent installation is blocked before any connection
+
+OK (11 tests, 170 assertions)

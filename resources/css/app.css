@@ -1,0 +1,93 @@
+@import "tailwindcss" source(none);
+@import "./admin.css";
+@import "./classic.css";
+@import "./utilities.css";
+@import "./documentation.css";
+@source "../views";
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views";
+@theme {
+  --color-forest: #103c34;
+  --color-leaf: #066549;
+  --color-mint: #e7f5ef;
+  --color-mist: #f4f7f5;
+  --color-quiet: #526660;
+  --color-rule: #dce6e1;
+  --color-danger: #a32e40;
+  --color-caution: #895214;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --text-label: 0.8125rem;
+  --text-control: 0.875rem;
+  --text-title: 1.125rem;
+  --font-weight-label: 600;
+  --spacing-field: calc(var(--spacing) * 3);
+  --spacing-group: calc(var(--spacing) * 5);
+  --font-display: Georgia, "Times New Roman", serif;
+  --radius-control: 9px;
+  --radius-panel: 14px;
+  --shadow-panel: 0 2px 4px #103c3406, 0 1px 2px #103c3405;
+  --shadow-float: 0 16px 44px #123b3014, 0 3px 8px #123b3009;
+  --container-site: 1180px;
+}
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  button,summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+  }
+
+  input[type=hidden],[hidden] {
+    display: none!important;
+  }
+
+  input[type=checkbox],input[type=radio] {
+    cursor: pointer;
+  }
+
+  progress {
+    width: 100%;
+    height: 8px;
+    accent-color: var(--color-leaf);
+  }
+
+  input,select,textarea {
+    max-width: 100%;
+  }
+
+  th,td {
+    overflow-wrap: anywhere;
+  }
+
+  summary {
+    font-weight: 600;
+  }
+
+  .wide {
+    grid-column: 1/-1;
+  }
+
+  [aria-invalid=true] {
+    border-color: var(--color-danger)!important;
+  }
+
+  [aria-busy=true] button {
+    cursor: wait;
+  }
+  @media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+      transition: none!important;
+      animation: none!important;
+    }
+  }
+}

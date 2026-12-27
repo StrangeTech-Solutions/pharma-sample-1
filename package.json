@@ -1,0 +1,22 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "tailwindcss -i resources/css/app.css -o public/app.css --minify && cp node_modules/lucide/dist/umd/lucide.min.js public/icons.js && cp node_modules/alpinejs/dist/cdn.min.js public/alpine.js",
+        "dev": "vite"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.0.0",
+        "axios": "^1.11.0",
+        "concurrently": "^9.0.1",
+        "laravel-vite-plugin": "^2.0.0",
+        "tailwindcss": "^4.0.0",
+        "vite": "^7.0.7"
+    },
+    "dependencies": {
+        "@tailwindcss/cli": "^4.3.5",
+        "alpinejs": "^3.17.6",
+        "lucide": "^1.96.0"
+    }
+}

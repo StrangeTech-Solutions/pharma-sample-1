@@ -1,0 +1,56 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.29
+Configuration: phpunit.xml
+
+Time: 00:10.007, Memory: 54.50 MB
+
+Acceptance (Tests\Feature\Acceptance)
+ ✔ Catalogue metadata distinguishes pages and search
+ ✔ Manage lists and protected records
+ ✔ Account settings and public logo
+ ✔ Ledger alerts and snapshot round trip
+
+Installer Security (Tests\Feature\InstallerSecurity)
+ ✔ Welcome and admin identity cannot authorize a browser
+ ✔ Approval is bound to one session and revocable
+ ✔ Expiry discards the old wizard and database state
+ ✔ Invalid connection data is never flashed
+ ✔ Recovery requires approval and preserves pending state
+ ✔ Installed marker is authoritative across methods and sessions
+ ✔ Commit rechecks approval inside mutex before connecting
+
+My Sql Install (Tests\Feature\MySqlInstall)
+ ✔ Fresh install
+
+Pharmacy (Tests\Feature\Pharmacy)
+ ✔ Installer
+ ✔ Auth
+ ✔ Views
+ ✔ Management
+ ✔ Stock
+ ✔ Interrupted install and requirements
+ ✔ Csv and assets
+ ✔ Backup
+
+Product (Tests\Feature\Product)
+ ✔ Pharmacy owns root and legacy homepage links redirect
+ ✔ Homepage respects profile visibility and configured services
+ ✔ Only reviewed resources are served after setup
+ ✔ Release build and its checksum match
+
+Release (Tests\Feature\Release)
+ ✔ Real session cookie attributes and forwarding
+ ✔ Production forces secure even if tls headers missing
+ ✔ Database errors do not log the original message
+ ✔ Login throttle and session destruction
+ ✔ Concurrent installation is blocked before any connection
+ ✔ Amounts and csv rollback
+ ✔ Private inventory and category visibility
+ ✔ Private documents and write permissions
+ ✔ Encrypted restore validates before replacement
+
+Schema (Tests\Unit\Schema)
+ ✔ Required relationships are in schema
+
+OK (34 tests, 676 assertions)

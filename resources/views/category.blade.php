@@ -1,0 +1,1 @@
+<select name="category_id"><option value="">All categories</option>@foreach(App\Models\Entry::rows('categories')->orderBy('name')->get() as $cat)<option value="{{$cat->id}}" @selected(request('category_id')==$cat->id)>{{$cat->name}}</option>@endforeach</select>

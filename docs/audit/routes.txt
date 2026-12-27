@@ -1,0 +1,31 @@
+
+  GET|HEAD   / ..................................... pharmacy.home › Site@show
+  GET|HEAD   admin ........................................... Admin@dashboard
+  GET|POST|HEAD admin/account .................................. Admin@account
+  POST       admin/adjust/{id} .................................. Admin@adjust
+  GET|HEAD   admin/backups ...................................... Backup@index
+  GET|HEAD   admin/backups/{id} .............................. Backup@download
+  POST       admin/backups/{id} .................................. Backup@save
+  POST       admin/logout .................................. routes/web.php:34
+  GET|HEAD   admin/qr ............................................... Admin@qr
+  GET|HEAD   admin/{table}/csv .................................. Admin@export
+  POST       admin/{table}/csv .................................. Admin@import
+  GET|HEAD   admin/{table}/{id?} ................................. Admin@index
+  POST       admin/{table}/{id?} .................................. Admin@save
+  DELETE     admin/{table}/{id} ................................. Admin@remove
+  GET|HEAD   asset/{table}/{id}/{field} ........................... Site@asset
+  GET|HEAD   docs/{document} ............. product.document › Product@document
+  GET|HEAD   downloads/{file} ............ product.download › Product@download
+  ANY        home .................... Illuminate\Routing › RedirectController
+  GET|POST|HEAD install .............................................. Install
+  GET|HEAD   login ..................................................... login
+  POST       login ......................................... routes/web.php:24
+  GET|HEAD   medicines/{id}/{slug} ............................... Site@detail
+  ANY        pharmacy ................ Illuminate\Routing › RedirectController
+  GET|HEAD   previews/{image}.png .......... product.preview › Product@preview
+  GET|HEAD   robots.txt .................................... routes/web.php:56
+  GET|HEAD   sitemap.xml ............................................ Site@map
+  GET|HEAD   up vendor/laravel/framework/src/Illuminate/Foundation/Configurat…
+  GET|HEAD   {page} ................................................ Site@show
+
+                                                           Showing [28] routes
