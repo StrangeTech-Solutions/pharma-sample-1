@@ -21,6 +21,10 @@ class Product
         'license' => ['LICENSE', 'MIT license', 'scale'],
         'interface' => ['UI-VERIFICATION.md', 'Interface verification', 'panels-top-left'],
         'data' => ['DATABASE.md', 'Data & CSV formats', 'database'],
+        'compliance' => ['docs/compliance/COMPLIANCE-USER-GUIDE.md', 'Compliance guide', 'clipboard-check'],
+        'disclosure' => ['docs/compliance/PUBLIC-DISCLOSURE-GUIDE.md', 'Public disclosures', 'globe'],
+        'compliance-privacy' => ['docs/compliance/SECURITY-AND-PRIVACY.md', 'Compliance privacy', 'shield-check'],
+        'regulatory' => ['docs/compliance/UP-FSDA-REGULATORY-MAPPING.md', 'Regulatory mapping', 'book-open'],
         'themes' => ['THEME-DEVELOPMENT.md', 'Theme development', 'palette'],
     ];
 

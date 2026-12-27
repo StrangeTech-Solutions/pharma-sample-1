@@ -511,7 +511,7 @@ body:has(.classic) {
   font-size: var(--text-control);
   font-weight: 500;
 }
-@media(max-width:1020px) {
+@media(max-width:1350px) {
   .public-grid {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
@@ -924,7 +924,7 @@ body:has(.classic) {
   .classic .credits { flex-direction: column; text-align: center; }
 }
 @keyframes reveal-nav { from { opacity: 0; transform: translateY(-6px); } }
-@media(max-width:1020px) {
+@media(max-width:1350px) {
   .mast .expanded {
     animation: reveal-nav .16s ease-out;
     max-height: 64dvh;

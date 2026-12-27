@@ -4,6 +4,9 @@ $services=$pages->firstWhere('slug','services');
 $address=$profile->show_address?implode(', ', array_filter([$profile->address,$profile->district,trim($profile->state.' '.$profile->pin)])):null;
 $category=$categories->firstWhere('id',request()->integer('category_id'));
 $search=request()->string('q')->toString();
+if($publication){
+    $canonicalEdition=$publication['id']!==$publication['current']?'?edition='.$publication['id']:'';
+}
 $section=$medicine?->name??($category&&$page==='medicines'?$category->name:Str::headline($page));
 if($page==='medicines'){
     if($search!=='') $section='Search results · '.$section;
@@ -16,6 +19,10 @@ $canonical=$base.'/'.(request()->path()==='/'?'':request()->path());
 if($page==='medicines'){
  $query=array_filter(['category_id'=>$category?->id,'page'=>$items->currentPage()>1?$items->currentPage():null]);
  if($query)$canonical.='?'.http_build_query($query);
+}
+if($publication){
+ $canonical.=$canonicalEdition;
+ $desc=Str::limit($title.' · Published '.$publication['published'],160);
 }
 $social=$medicine?->image?"/asset/medicines/$medicine->id/image":($seo->social_image?"/asset/seo/$seo->id/social_image":($profile->logo?"/asset/profile/$profile->id/logo":null));
 @endphp
@@ -43,7 +50,13 @@ $social=$medicine?->image?"/asset/medicines/$medicine->id/image":($seo->social_i
 {{$section}}</nav>
 @endif
 <div class="wrap bodycopy">
-@if($article)<article class="story"><h1>{{$section}}</h1><p>{{$article->description}}</p>@if($page==='about'&&$profile->description)<p>{{$profile->description}}</p>@endif</article>@endif
+@if($article)<article class="story">@if(!$publication && $page!=='drug-licences')<h1>{{$section}}</h1>@endif<p>{{$article->description}}</p>@if($page==='about'&&$profile->description)<p>{{$profile->description}}</p>@endif</article>@endif
+@if($publication)
+    @include('themes.classic.publication',$publication)
+@elseif($page==='drug-licences')
+    <h1>Drug licences</h1>
+    @if($licences->isEmpty())<p>No public licences have been listed.</p>@endif
+@endif
 @if($page==='categories')
     @include('themes.classic.categories')
 @endif
@@ -60,7 +73,9 @@ $social=$medicine?->image?"/asset/medicines/$medicine->id/image":($seo->social_i
 @endif
 @if($page==='pharmacists'||($page==='home'&&$team->isNotEmpty()))
 <section class="blockarea">
-@if($page==='pharmacists')<h1>Our pharmacists</h1>@else<h2>Our pharmacists</h2>@endif
+@if($page==='pharmacists')<h1>Our pharmacists</h1>
+@if($team->isNotEmpty())<p>Updated {{App\Services\Compliance::time((string)$team->max('updated_at'))}}</p>@endif
+@else<h2>Our pharmacists</h2>@endif
 <div class="public-grid">@forelse($team as $person)<article class="person">
 @if($person->photo)<img width="85" height="85" src="/asset/pharmacists/{{$person->id}}/photo" alt="" loading="lazy">@else<i data-lucide="user-round"></i>@endif
 @if($page==='pharmacists')<h2>{{$person->name}}</h2>@else<h3>{{$person->name}}</h3>@endif<p>{{$person->qualification}}</p><dl>
@@ -68,7 +83,7 @@ $social=$medicine?->image?"/asset/medicines/$medicine->id/image":($seo->social_i
 @if($person->valid_until)<dt>Registration expiry</dt><dd>{{$person->valid_until}}</dd>@endif</dl></article>
 @empty<p>No public pharmacist profiles are available yet.</p>@endforelse</div></section>
 @endif
-@if(in_array($page,['home','about','contact']))
+@if(in_array($page,['home','about','contact','drug-licences']))
     @include('themes.classic.information')
 @endif
 </div></main>

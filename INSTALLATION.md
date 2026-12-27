@@ -1,5 +1,18 @@
 # Installation and updates
 
+## Upgrading to 1.1.0-rc.1
+
+Use the matching candidate source or prepared package. The public main archive may differ. Test on a copy first. Stop writes and take a restorable full database and private storage backup. Preserve the installer lock and key. Check for existing public CMS pages named `price-list`, `weekly-stock` or `drug-licences`. Review their content as they now share addresses with disclosures.
+
+1. Deploy the matching code and dependencies. On a source checkout use `composer install --no-dev --optimize-autoloader` and `composer check-platform-reqs --no-dev`. Dompdf is included in the lockfile. Keep PHP GD, DOM, mbstring and writable private temporary storage available.
+2. On an installed site run `php artisan optimize:clear` and `php artisan migrate --force`. Never run migrate:fresh on this installation. For a fresh installation use the seven-step installer instead.
+3. Verify `/install` stays closed. Sign in and open Compliance → Type & settings. Review pharmacy type and optional publication flags, licence holders and profile visibility. No purchase cost is converted to PTR or PTC. No new lists become public automatically.
+4. Test draft review, pricing, a signed-out browser, PDF and QR destinations. Inspect the site over HTTPS before reopening. For recovery restore the matching code, database and private files together. Migration rollback drops the new data.
+
+See the [compliance guide](docs/compliance/COMPLIANCE-USER-GUIDE.md) and [privacy guide](docs/compliance/SECURITY-AND-PRIVACY.md). The local QA build adds version 2 snapshots with compliance tables and linked documents. Follow the [recovery rehearsal](docs/compliance/SECURITY-AND-PRIVACY.md) before using them. Preserve the original users, key and installation state separately. Original rc.1 snapshots remain limited to pharmacy rows.
+
+## Fresh installation
+
 Before uploading, restrict the site to your IP or enable server-level password protection until installation is complete. At Welcome, approve only your own browser using the empty file described in [shared hosting](SHARED-HOSTING.md). The installer checks this file on every step. Start with a new session if you previously used the old wizard. Clear stale configuration caches before deployment.
 
 Use PHP 8.2+ with ctype, curl, DOM, fileinfo, filter, GD with PNG, hash, mbstring, OpenSSL, PCRE, PDO MySQL, session, tokenizer and XML. Enable uploads, allow at least 5 MB per file and 10 MB per POST. Disable PHP error display. Use MySQL 8 with InnoDB, utf8mb4 and privileges for migrations and ordinary CRUD on one empty database. Use a private network or local database.

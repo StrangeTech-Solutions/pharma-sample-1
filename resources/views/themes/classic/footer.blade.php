@@ -15,7 +15,10 @@
         </nav>
         <nav aria-label="Information">
             <strong>Information</strong>
-            @foreach($pages->whereNotIn('slug',['about','contact','categories']) as $link)
+            <a href="/drug-licences">Drug Licences</a>
+            @if($publicPrice)<a href="/price-list">Price List</a>@endif
+            @if($publicStock)<a href="/weekly-stock">Weekly Stock</a>@endif
+            @foreach($pages->whereNotIn('slug',['about','contact','categories','drug-licences',$publicPrice?'price-list':'',$publicStock?'weekly-stock':'']) as $link)
                 <a href="/{{$link->slug}}">{{['privacy'=>'Privacy policy','terms'=>'Terms and conditions'][$link->slug]??Str::headline($link->slug)}}</a>
             @endforeach
         </nav>

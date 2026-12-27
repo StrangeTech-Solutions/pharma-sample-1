@@ -12,7 +12,7 @@ $columns=match($table){
  'licences'=>['number','name','type','expires','status','visible'],
  default=>array_keys($fields)
 };
-$labels=['category_id'=>'Category','medicine_id'=>'Medicine','batch_id'=>'Batch','mrp'=>'MRP','cost'=>'Purchase price','number'=>$table==='batches'?'Batch number':'Licence number','name'=>$table==='licences'?'Licence holder':'Name','available'=>'Units','purchased'=>'Purchase quantity','prescription'=>'Prescription class','threshold'=>'Low-stock threshold','public_url'=>'Public URL','pin'=>'PIN code','issued'=>'Issue date','expires'=>'Expiry date'];
+$labels=['category_id'=>'Category','medicine_id'=>'Medicine','batch_id'=>'Batch','mrp'=>'MRP','cost'=>'Purchase price','number'=>$table==='batches'?'Batch number':'Licence number','name'=>$table==='licences'?'Licence record name':'Name','available'=>'Units','purchased'=>'Purchase quantity','prescription'=>'Prescription class','threshold'=>'Low-stock threshold','public_url'=>'Public URL','pin'=>'PIN code','issued'=>'Issue date','expires'=>'Expiry date'];
 @endphp
 <div class="lead"><div><h1>{{$single||!$edit?$heading:($edit->exists?($table==='batches'?'Batch details':'Edit '.$noun):'New '.$noun)}}</h1>
 <p>@if($edit){{$edit->exists?($edit->name??$edit->number??$edit->slug??$store):'Fields marked * are required.'}}@else{{number_format($rows->total())}} {{Str::plural('record',$rows->total())}} · Newest first @endif</p></div>
@@ -25,8 +25,10 @@ $labels=['category_id'=>'Category','medicine_id'=>'Medicine','batch_id'=>'Batch'
 <form class="panel" action="/admin/adjust/{{$edit->id}}" method="post">@csrf<h2>Adjust stock</h2><p>{{$edit->available}} units on hand</p><label>Quantity change<input type="number" placeholder="e.g. -5 or 10" name="change" required value="{{old('change')}}"></label><p>Enter a negative quantity to reduce stock.</p><label>Reason<input name="reason" required value="{{old('reason')}}"></label><button>Adjust stock</button></form></div>
 @else
 @if($table==='medicines'&&$edit->exists)<div class="panel split"><b>{{$edit->stock()}} units in unexpired batches</b><a href="/admin/batches/new">Receive stock →</a></div>@endif
-<form class="panel gridform" method="post" action="{{$base}}{{$edit->exists?'/'.$edit->id:''}}" enctype="multipart/form-data">@csrf
+<form class="panel gridform" method="post" @if(in_array($table,['profile','licences','pharmacists','website'])) data-confirm="Apply these details and visibility settings to the website?" @endif action="{{$base}}{{$edit->exists?'/'.$edit->id:''}}" enctype="multipart/form-data">@csrf
 <div class="wide sectionTitle"><i data-lucide="{{$symbol}}"></i><h2>{{$single?$heading:ucfirst($noun).' information'}}</h2></div>
+@if($table==='licences')<p class="wide">Record name is an internal label. Review the separate public holder in <a href="/admin/disclosures">Disclosures</a>.</p>@endif
+@if($table==='medicines')<p class="wide">Manage separate PTR and PTC values in <a href="/admin/pricing">Pricing</a>.</p>@endif
 @include('admin.inputs')
 <div class="wide foot actions"><button><i data-lucide="check"></i>Save changes</button><a href="{{$single?'/admin':$base}}" class="btn outline">Cancel</a></div></form>
 @if(!$single && $edit->exists && !($table==='pages' && in_array($edit->slug,['about','contact','privacy','terms','disclaimer'])))

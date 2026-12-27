@@ -3,6 +3,7 @@
 @import "./classic.css";
 @import "./utilities.css";
 @import "./documentation.css";
+@import "./compliance.css";
 @source "../views";
 @source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views";
 @theme {

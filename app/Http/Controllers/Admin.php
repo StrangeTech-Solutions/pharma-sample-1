@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Batch;
 use App\Models\Entry as E;
+use App\Services\Compliance;
 use App\Services\Inventory;
 use Endroid\QrCode\QrCode;
 use Endroid\QrCode\Writer\PngWriter;
@@ -71,9 +72,15 @@ class Admin
 
     public function qr(Request $r)
     {
-        $url = rtrim(view()->shared('settings')->public_url, '/').($r->boolean('catalogue') ? '/medicines' : '/pharmacy');
+        $destinations = ['pharmacy' => 'Homepage', 'medicines' => 'Catalogue', 'price-list' => 'Price list', 'weekly-stock' => 'Weekly stock'];
+        $dest = $r->query('destination', $r->boolean('catalogue') ? 'medicines' : 'pharmacy');
+        abort_unless(is_string($dest) && isset($destinations[$dest]), 404);
+        $url = rtrim(view()->shared('settings')->public_url, '/').'/'.$dest;
         if (! $r->formatType) {
-            return view('qr', compact('url'));
+            $profile = E::rows('profile')->firstOrFail();
+            $config = Compliance::settings();
+
+            return view('qr', compact('url', 'profile', 'destinations', 'dest', 'config'));
         }
         $svg = $r->formatType === 'svg';
         $result = ($svg ? new SvgWriter : new PngWriter)->write(new QrCode($url, size: 480, margin: 40));
@@ -121,7 +128,7 @@ class Admin
         if ($table === 'system' && (parse_url($data['public_url'], PHP_URL_USER) !== null || parse_url($data['public_url'], PHP_URL_QUERY) !== null || parse_url($data['public_url'], PHP_URL_FRAGMENT) !== null)) {
             return back()->withErrors('Use a website address without credentials, query or fragment.');
         }
-        if ($table === 'pages' && in_array(strtolower($data['slug']), ['login', 'admin', 'home', 'pharmacy', 'medicines', 'pharmacists', 'install', 'up', 'asset'])) {
+        if ($table === 'pages' && ! $id && in_array(strtolower($data['slug']), ['login', 'admin', 'home', 'pharmacy', 'medicines', 'pharmacists', 'weekly-stock', 'price-list', 'drug-licences', 'install', 'up', 'asset'])) {
             return back()->withErrors('Reserved page address.');
         }
         if ($table === 'pages' && $id) {
@@ -129,11 +136,16 @@ class Admin
         }
         try {
             DB::transaction(function () use ($table, $data, $row) {
+                if ($row->exists) {
+                    $row = E::rows($table)->lockForUpdate()->findOrFail($row->id);
+                }
+                $before = $row->getAttributes();
                 if ($table === 'batches') {
                     $row = Inventory::receive($data);
                 } else {
                     $row->fill($data)->save();
                 }
+                Compliance::changed($row, $before);
                 E::audit("Saved $table #$row->id", $table === 'licences' ? $row->toJson() : null);
             });
         } catch (UniqueConstraintViolationException) {
@@ -150,6 +162,8 @@ class Admin
         abort_if($table === 'pages' && in_array($row->slug, ['about', 'contact', 'privacy', 'terms', 'disclaimer']), 403);
         try {
             DB::transaction(function () use ($row, $table, $id) {
+                $row = E::rows($table)->lockForUpdate()->findOrFail($id);
+                Compliance::changed($row, $row->getAttributes(), true);
                 $row->delete();
                 E::audit("Deleted $table #$id", $table === 'licences' ? $row->toJson() : null);
             });
@@ -210,6 +224,7 @@ class Admin
                     $data = E::validateData($table, $raw);
                     if ($table === 'batches') {
                         $b = Inventory::receive($data);
+                        Compliance::changed($b, []);
                         if (isset($raw['available'])) {
                             validator($raw, ['available' => 'integer|min:0|max:100000000'])->validate();
                             if ($raw['available'] != $b->purchased) {
@@ -217,7 +232,7 @@ class Admin
                             }
                         }
                     } else {
-                        E::rows($table)->create($data);
+                        Compliance::changed(E::rows($table)->create($data), []);
                     }
                     $count++;
                 }

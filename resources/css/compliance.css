@@ -1,0 +1,47 @@
+.desk .compliance .split.foot {display:flex;padding-block:14px;margin:0;gap:10px}
+.desk .compliance .tag {white-space:normal}
+.desk .compliance .panel > :is(label,button,.actions,details),.desk .compliance form > :is(label,button) {margin-top:14px}
+.desk .compliance label {display:block;min-width:0;font-weight:var(--font-weight-label)}
+.desk .compliance .tick {display:flex;align-items:center;justify-content:flex-start;gap:10px}
+.desk .compliance .tick input {margin:0}
+.desk .compliance .stock-row select {width:min(100%,320px)}
+.desk .compliance small {display:block;color:var(--muted);font-weight:400}
+.desk .compliance pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:var(--soft);padding:14px}
+.desk .compliance .money-row {display:grid;align-items:end;grid-template-columns:2fr repeat(3,1fr) auto;gap:12px}
+.desk .compliance .money-row a {align-self:center}
+.desk .compliance .money-row label {margin:0}
+.desk .poster .poster-logo {width:58px;height:58px;object-fit:contain;margin-bottom:12px}
+@media(max-width:800px){
+ .desk .compliance .money-row {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .desk .compliance .money-row :is(a,button) {grid-column:1/-1;margin:0}
+ .desk .compliance .money-row input {padding-inline:4px}
+}
+@media(min-width:1351px){
+ .classic .mast nav {gap:clamp(10px,1vw,18px)}
+ .classic .mast nav a {font-size:14px}
+ .classic .mast .signature {max-width:21%}
+}
+.classic .published .pub-actions {display:flex;align-items:end;gap:16px;flex-wrap:wrap;margin:20px 0}
+.classic .published label {display:grid;gap:6px;font-size:14px;flex:1 1 240px;min-width:0}
+.classic .published :is(input,select) {background:white;min-width:0;width:100%;font-size:16px;padding:12px;border-radius:10px;border:1px solid #a3bcb4}
+.classic .published .see {min-height:46px}
+.published table {table-layout:fixed;width:100%;margin-block:18px;border-collapse:collapse;font-size:14px}
+.published th,.published td {text-align:left;overflow-wrap:anywhere;padding:15px 10px;border-bottom:1px solid var(--rule)}
+.published th {background:var(--fog)}
+.published td:first-child {font-weight:650;color:var(--pine)}
+.published td span {display:inline-flex}
+@media screen and (max-width:850px){
+ .published :is(table,tbody,tr) {display:block}
+ .published thead {position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ .published tr {padding:12px 18px;border:1px solid var(--rule);border-radius:15px;margin-bottom:12px}
+ .published td {display:flex;justify-content:space-between;text-align:right;gap:10px;padding:9px 0}
+ .published td:before {content:attr(data-label);color:var(--body);text-align:left}
+ .published td:last-child {border:none}
+}
+@media print {
+ .classic:has(.published) :is(header,footer,.trail,.skip,.pub-actions,.note){display:none!important}
+ .classic .published table {font-size:9pt}
+ .published td,.published th {padding:6px 3px}
+ .published tr {break-inside:avoid}
+ .classic:has(.published) .wrap {width:100%}
+}

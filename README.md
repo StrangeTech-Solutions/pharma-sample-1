@@ -34,13 +34,13 @@
 
 PharmaComply is free and open source. Each pharmacy hosts its own website, database and files. The application runs as a single installation without a multi-tenant SaaS service.
 
-> **Test in staging before deployment.** Production hosting, Firefox and Safari verification are pending. Review the [known limitations](#known-limitations) before deployment.
+> **v1.1.0-rc.1 QA Revision 1 is for staging.** Stable v1.1.0 is pending. Recovery failed on two low-memory configurations. Review the [known limitations](#known-limitations) and [staging results](docs/compliance/STAGING-ACCEPTANCE-QA1.md) before deployment.
 
 ### 1. Get the current source
 
 | Start here | What you get |
 | --- | --- |
-| [Download PharmaComply ZIP](https://github.com/mynkdev-21/PharmaComply/archive/refs/heads/main.zip) | Current `main` source with compiled CSS and JavaScript. Install PHP dependencies with Composer. |
+| [Download the main branch source ZIP](https://github.com/mynkdev-21/PharmaComply/archive/refs/heads/main.zip) | Current `main` source with compiled CSS and JavaScript. Install PHP dependencies with Composer. |
 | [Shared hosting and cPanel](SHARED-HOSTING.md) | File placement, domain configuration and browser approval. Prepare dependencies locally if the host lacks Composer. |
 | [Apache and Nginx](INSTALLATION.md) | Web server configuration, permissions and upgrade steps. |
 
@@ -61,6 +61,18 @@ php artisan serve --host=127.0.0.1
 Open the address printed by Artisan. Create the empty approval file shown on Welcome in `storage/app/private/`. Follow the [seven installer steps](#fresh-installation) in the same browser session. The installer creates the schema and first administrator.
 
 ---
+
+## Compliance workspace · v1.1.0-rc.1 QA Revision 1
+
+Open `/admin/compliance` after installation. Choose Retail or Hospital, review the licence holder separately from the owner, and confirm staff and contact visibility. Publish dated weekly stock and price lists from private previews. Print QR posters, keep private inspection PDFs and review the change history.
+
+- [QA readiness report](docs/compliance/RELEASE-READINESS.md) includes test results, screenshots and the SHA-256 of the separately tested distribution. GitHub generates the source ZIP from the branch. Its contents and checksum differ from the distribution with bundled dependencies.
+- [Administrator guide](docs/compliance/COMPLIANCE-USER-GUIDE.md) covers setup, PTR, PTC, MRP and replacement editions.
+- [Public disclosure guide](docs/compliance/PUBLIC-DISCLOSURE-GUIDE.md) explains search, history, quantity controls, print, PDF and QR destinations.
+- [Privacy and recovery](docs/compliance/SECURITY-AND-PRIVACY.md) describes access boundaries and backup coverage.
+- [UP FSDA source mapping](docs/compliance/UP-FSDA-REGULATORY-MAPPING.md) separates the November government communication from unverified legal clauses.
+
+These features are configurable. The signed October circular and current applicability remain unverified. The software cannot certify a pharmacy or guarantee legal compliance. Confirm scope with the Drug Inspector. Use staging before real operations.
 
 ## 📸 Screenshots
 
@@ -121,7 +133,7 @@ The screenshots use fictional pharmacy records. Visitors can search the director
 ### 🛡️ Administration and recovery
 
 - Review audit logs and manage the site from a light or dark dashboard.
-- Create and restore encrypted pharmacy snapshots. Keep independent backups of the database and files because snapshots exclude administrator credentials and physical uploads.
+- Create and restore encrypted pharmacy snapshots. The QA build includes compliance history and linked private documents. Keep independent full backups for accounts, keys and installation recovery. See the [recovery procedure](docs/compliance/SECURITY-AND-PRIVACY.md).
 - Customize the bundled Classic Medical theme using the [theme development guide](THEME-DEVELOPMENT.md).
 
 ---
@@ -193,10 +205,11 @@ Approval belongs to the browser session and expires one hour after first opening
 
 ## Known limitations
 
-Stable releases do not imply production certification. Hosting on cPanel or a VPS, HTTPS response policies, Firefox and Safari still require verification. Two earlier acceptance checks remain unresolved.
-
-- **Legacy archive parity** — Older ZIPs predate the current homepage and installer changes. Use the source tree. A newly built archive needs separate staging and checksum verification.
-- **Standalone HTTP hardening** — The local PHP server exposed its runtime header and lacked several security headers. Configure and retest the production server and TLS edge before launch.
+- **Backup recovery.** A 38 MiB encrypted snapshot with 17 PDFs exhausted PHP memory at 64 MiB and 128 MiB. Recovery passed at 256 MiB for this fixture. Larger backups may require more memory. Keep independent database, private storage and encryption-key backups. [Rehearse recovery](docs/compliance/SECURITY-AND-PRIVACY.md) on the intended host.
+- **Hosting and browsers.** cPanel/shared hosting and native Safari validation remain pending. Chrome, Firefox and Playwright WebKit passed the tested local flows.
+- **Server configuration.** Apache required additional security headers. Configure and verify them on the deployment host. See the [staging acceptance report](docs/compliance/STAGING-ACCEPTANCE-QA1.md) for the tested policies.
+- **Regulatory scope.** The original signed UP FSDA order remains **UNVERIFIED**. PharmaComply claims no government certification or guarantee of legal compliance.
+- **Older archives.** Historical ZIPs predate these changes. Verify each deployment package independently.
 
 ---
 

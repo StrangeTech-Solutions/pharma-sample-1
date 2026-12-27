@@ -1,5 +1,28 @@
 # Changelog
 
+## v1.1.0-rc.1 QA Revision 1 · Staging candidate
+
+Stable v1.1.0 remains pending. See the [QA readiness report](docs/compliance/RELEASE-READINESS.md) and [staging acceptance report](docs/compliance/STAGING-ACCEPTANCE-QA1.md).
+
+- Recovery of a 38 MiB encrypted snapshot failed at PHP memory limits of 64 MiB and 128 MiB. At 256 MiB all 17 PDFs were recovered for this test. Other backup sizes require separate testing.
+- cPanel/shared hosting and native Safari validation remain pending. Local Apache HTTPS tests required additional server configuration for security headers.
+- The original signed UP FSDA order remains **UNVERIFIED**. No government certification or guaranteed legal compliance is claimed.
+
+### Backup and restore
+
+- Include all compliance tables, drafts, publication history and linked uploads in authenticated encrypted snapshots. Check file integrity and relationships before transactional recovery.
+- Preserve later compliance audit events, restore saved list visibility only on request and keep the legacy pharmacy-only restore path.
+- Add recovery and failure regression tests. The original release candidate ZIP remains unchanged.
+
+## 1.1.0-rc.1 · Local release candidate
+
+- Add a single-pharmacy compliance dashboard with retail and hospital settings, separate licence-holder disclosure and dated activity history.
+- Add weekly stock capture, private previews, configurable reminders, superseding publications and opt-in history and quantities.
+- Store PTR and PTC independently of MRP and actual batch cost. Add approved price lists with filters, print and PDF downloads.
+- Add private inspection records, follow-up and controlled downloads. Extend QR posters and public navigation.
+- Preserve version 1 pharmacy data on upgrade. In-app restores suspend public lists until reviewed and republished.
+- Document unverified regulatory scope and remaining production checks. No government certification is claimed.
+
 ## 1.0.1
 
 - Open Expiry & Low Stock in a dedicated admin page with filters for stock and expiry alerts. The dashboard low-stock card opens the filtered list.

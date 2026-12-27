@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Backup;
+use App\Http\Controllers\ComplianceAdmin;
 use App\Http\Controllers\Install;
 use App\Http\Controllers\Product;
 use App\Http\Controllers\Site;
@@ -40,6 +41,19 @@ Route::middleware(Installed::class)->group(function () {
         });
         Route::get('/', [Admin::class, 'dashboard']);
         Route::match(['get', 'post'], 'account', [Admin::class, 'account']);
+        foreach (['compliance', 'disclosures', 'compliance-settings', 'weekly-stock', 'price-list', 'pricing', 'inspections', 'compliance-history'] as $section) {
+            Route::get($section, [ComplianceAdmin::class, 'index']);
+        }
+        Route::middleware('throttle:60,1,compliance')->group(function () {
+            Route::post('compliance-settings', [ComplianceAdmin::class, 'settings']);
+            Route::post('disclosures/{id}', [ComplianceAdmin::class, 'holder'])->whereNumber('id');
+            Route::post('pricing/{id}', [ComplianceAdmin::class, 'price'])->whereNumber('id');
+            Route::post('publications/{kind}', [ComplianceAdmin::class, 'draft'])->whereIn('kind', ['stock', 'price']);
+            Route::post('publications/{kind}/{id}', [ComplianceAdmin::class, 'publish'])->whereIn('kind', ['stock', 'price'])->whereNumber('id');
+            Route::post('inspections', [ComplianceAdmin::class, 'upload']);
+            Route::post('inspections/{id}', [ComplianceAdmin::class, 'follow'])->whereNumber('id');
+            Route::get('inspections/{id}', [ComplianceAdmin::class, 'download'])->whereNumber('id');
+        });
         Route::get('alerts', [Admin::class, 'alerts']);
         Route::get('qr', [Admin::class, 'qr']);
         Route::get('backups', [Backup::class, 'index']);
@@ -53,6 +67,7 @@ Route::middleware(Installed::class)->group(function () {
         Route::delete('{table}/{id}', [Admin::class, 'remove']);
     });
     Route::get('asset/{table}/{id}/{field}', [Site::class, 'asset']);
+    Route::get('price-list.pdf', [Site::class, 'pdf'])->middleware('throttle:10,1,price-pdf');
     Route::get('sitemap.xml', [Site::class, 'map']);
     Route::get('robots.txt', fn () => response("User-agent: *\nDisallow: /admin\nSitemap: ".view()->shared('settings')->public_url.'/sitemap.xml', 200, ['Content-Type' => 'text/plain']));
     Route::get('medicines/{id}/{slug}', [Site::class, 'detail']);

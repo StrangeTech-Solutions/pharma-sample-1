@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Entry as E;
+use App\Services\Compliance as C;
+use Dompdf\Dompdf;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -23,11 +26,62 @@ class Site
         return $this->show('medicine', $medicine);
     }
 
+    private function publication(string $kind, object $config): array
+    {
+        $stock = $kind === 'stock';
+        $current = $config->{$kind.'_id'};
+        abort_unless($config->{$kind.'_public'} && $current, 404);
+        $editions = DB::table('publications')->where(['kind' => $kind, 'generation' => $config->generation])->whereNotNull('published_at');
+        $id = $current;
+        $history = collect();
+        if ($stock && $config->stock_history) {
+            $history = (clone $editions)->latest('id')->get(['id', 'published_at']);
+            if (request()->has('edition')) {
+                $id = request()->integer('edition');
+            }
+        } elseif (request()->has('edition')) {
+            abort(404);
+        }
+        $edition = $editions->where('id', $id)->firstOrFail();
+        $rows = C::visible($edition, $config);
+        $columns = $stock ? [] : C::columns($config);
+        $filters = request()->validate(['q' => 'nullable|string|max:120', 'group' => 'nullable|string|max:255']);
+        $groups = $stock ? collect() : $rows->pluck('category')->unique()->sort();
+        if (! $stock && filled($filters['group'] ?? null)) {
+            $rows = $rows->whereStrict('category', $filters['group']);
+        }
+        if (filled($filters['q'] ?? null)) {
+            $rows = $rows->filter(fn ($row) => Str::contains(implode(' ', array_intersect_key($row, array_flip(['name', 'brand', 'generic', 'manufacturer']))), $filters['q'], true));
+        }
+        $quantity = $stock && $config->quantities && $rows->contains(fn ($r) => isset($r['quantity']));
+        $published = C::time($edition->published_at);
+        $captured = C::time($edition->created_at);
+
+        return compact('stock', 'id', 'current', 'history', 'published', 'captured', 'columns', 'rows', 'groups', 'filters', 'quantity');
+    }
+
+    public function pdf()
+    {
+        $data = $this->publication('price', C::settings());
+        $pdf = new Dompdf(['isRemoteEnabled' => false, 'isPhpEnabled' => false, 'isJavascriptEnabled' => false]);
+        $pdf->loadHtml(view('compliance.pdf', $data + ['name' => E::rows('profile')->value('name')])->render(), 'UTF-8');
+        $pdf->setPaper('A4', 'landscape');
+        $pdf->render();
+
+        return response($pdf->output(), 200, ['Content-Type' => 'application/pdf', 'Content-Disposition' => 'attachment; filename="price-list-'.$data['id'].'.pdf"', 'Cache-Control' => 'no-store', 'X-Content-Type-Options' => 'nosniff']);
+    }
+
     public function show($page = 'home', $medicine = null)
     {
         $pages = E::rows('pages')->get();
+        $config = C::settings();
+        $special = in_array($page, ['drug-licences', 'weekly-stock', 'price-list'], true);
+        $kind = array_search($page, C::PATHS, true);
+        // Preserve previously public CMS prose at a colliding address without exposing a draft.
         $article = $pages->firstWhere('slug', $page);
-        abort_unless($article || in_array($page, ['home', 'medicines', 'pharmacists', 'categories']) || $medicine, 404);
+        $live = $kind && $config->{$kind.'_public'} && $config->{$kind.'_id'};
+        $publication = $kind && ($live || ! $article) ? $this->publication($kind, $config) : null;
+        abort_unless($special || $article || in_array($page, ['home', 'medicines', 'pharmacists', 'categories']) || $medicine, 404);
         $site = E::rows('website')->firstOrFail();
         $profile = E::rows('profile')->firstOrFail();
         $seo = E::rows('seo')->firstOrFail();
@@ -59,7 +113,12 @@ class Site
         $base = rtrim(view()->shared('settings')->public_url, '/');
         $title = ($medicine?->name ?? ucfirst($page)).' · '.$site->name;
 
-        return view("themes.$theme.site", compact('page', 'medicine', 'site', 'profile', 'seo', 'team', 'licences', 'items', 'categories', 'article', 'pages', 'base', 'title'));
+        $pharmacyType = $config->show_type ? $config->pharmacy_type : null;
+        $publicPrice = $config->price_public && $config->price_id;
+        $publicStock = $config->stock_public && $config->stock_id;
+        $lastDisclosure = collect([$profile->updated_at, $licences->max('updated_at'), $team->max('updated_at'), $config->updated_at])->filter()->map(fn ($v) => (string) $v)->max();
+
+        return response()->view("themes.$theme.site", compact('publication', 'publicPrice', 'publicStock', 'pharmacyType', 'lastDisclosure', 'page', 'medicine', 'site', 'profile', 'seo', 'team', 'licences', 'items', 'categories', 'article', 'pages', 'base', 'title'))->header('Cache-Control', 'private, no-store');
     }
 
     public function asset($table, $id, $field)
@@ -84,6 +143,14 @@ class Site
     {
         $base = rtrim(view()->shared('settings')->public_url, '/');
         $urls = array_unique(['', 'medicines', 'pharmacists', 'categories', ...E::rows('pages')->pluck('slug')]);
+        $config = C::settings();
+        $urls[] = 'drug-licences';
+        foreach (C::PATHS as $kind => $slug) {
+            if ($config->{$kind.'_public'} && $config->{$kind.'_id'}) {
+                $urls[] = $slug;
+            }
+        }
+        $urls = array_unique($urls);
         foreach ($this->medicines()->cursor() as $m) {
             $urls[] = 'medicines/'.$m->id.'/'.(Str::slug($m->name) ?: 'item');
         }

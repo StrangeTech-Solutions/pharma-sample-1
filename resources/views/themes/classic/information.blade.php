@@ -1,14 +1,17 @@
-@if($profile->show_owner || $licences->isNotEmpty() || $profile->hours || $address || $profile->show_contact || $page==='contact')
+@if($profile->show_owner || $licences->isNotEmpty() || $profile->hours || $address || $profile->show_contact || in_array($page,['contact','drug-licences']))
 <section class="info" aria-label="Pharmacy information">
     <div>
         <span class="eyebrow"><i data-lucide="store"></i> Pharmacy information</span>
         <h2>{{$profile->name}}</h2>
+        @if($pharmacyType)<p>{{ucfirst($pharmacyType)}} pharmacy</p>@endif
+        @if($lastDisclosure)<p>Updated {{App\Services\Compliance::time($lastDisclosure)}}</p>@endif
         @if($profile->show_owner)<p>Owner · {{$profile->owner}}</p>@endif
         @if($profile->hours)<p class="line"><i data-lucide="clock"></i>{{$profile->hours}}</p>@endif
         @foreach($licences as $lic)
             <div class="licence">
                 <h3>Drug licence · {{$lic->type}}</h3>
                 <dl>
+                    @if($lic->show_holder&&filled($lic->holder))<dt>Licence holder</dt><dd>{{$lic->holder}}</dd>@endif
                     <dt>Number</dt><dd>{{$lic->number}}</dd>
                     <dt>Expiry date</dt><dd>{{$lic->expires}}</dd>
                     <dt>Review status</dt><dd>{{$lic->status?:'Unverified'}}</dd>
