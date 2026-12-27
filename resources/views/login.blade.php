@@ -17,5 +17,6 @@
 <button type="button" @click="shown=!shown" :aria-label="shown?'Hide password':'Show password'"><span x-show="!shown"><i data-lucide="eye"></i></span><span x-cloak x-show="shown"><i data-lucide="eye-off"></i></span></button></div>
 <button type="submit">Sign in <i data-lucide="arrow-right"></i></button>
 </form><a href="/"><i data-lucide="arrow-left"></i>Back to pharmacy</a>
+<footer class="creator">Made by <a href="https://mayankdeveloper.site" target="_blank" rel="noopener noreferrer">Mayank Singh</a></footer>
 </div></section></div>
 @endsection

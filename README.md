@@ -85,6 +85,17 @@ This source is a public development candidate without production certification. 
 - **Legacy archive parity** — Older ZIPs predate the current homepage and installer changes. Use the source tree. A newly built archive needs separate staging and checksum verification.
 - **Standalone HTTP hardening** — The local PHP server exposed its runtime header and lacked several security headers. Configure and retest the production server and TLS edge before launch.
 
+## Author
+
+**Mayank Singh**
+
+Created and maintained by [Mayank Singh](https://mayankdeveloper.site).
+
+- Portfolio: [https://mayankdeveloper.site](https://mayankdeveloper.site)
+- GitHub: [https://github.com/mynkdev-21](https://github.com/mynkdev-21)
+
+Made with ❤️ in India.
+
 ## Contributing and licensing
 
 Read the [contribution guide](https://github.com/mynkdev-21/PharmaComply/blob/main/CONTRIBUTING.md), [change history](CHANGELOG.md) and [security policy](SECURITY.md). Report suspected vulnerabilities privately.

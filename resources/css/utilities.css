@@ -93,7 +93,7 @@
   padding: clamp(24px,5vw,44px);
 }
 
-.signin a {
+.signin > a {
   margin-top: 25px;
   font-size: var(--text-control);
 }
@@ -103,6 +103,20 @@
   font-size: var(--text-control);
   font-weight: var(--font-weight-label);
 }
+
+.signin .creator {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--text-label);
+}
+.signin .creator a {
+  display: inline;
+  color: var(--accent);
+  font-weight: var(--font-weight-label);
+}
+.signin .creator a:hover { text-decoration: underline; }
 
 .signin label {
   margin-top: 20px;

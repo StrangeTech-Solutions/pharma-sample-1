@@ -894,7 +894,7 @@ body:has(.classic) {
   font-weight: 700;
 }
 .pharmacy-footer .signature span { background: #d4f5de; color: var(--pine); }
-.classic .footer-contact :is(a,p),.classic .credits a {
+.classic .footer-contact :is(a,p),.classic .credits > a {
   display: flex;
   gap: 9px;
   align-items: flex-start;
@@ -913,6 +913,15 @@ body:has(.classic) {
   align-items: center;
   flex-wrap: wrap;
   font-size: var(--text-label);
+}
+.classic .credits { gap: 8px 20px; }
+.classic .credits .creator a {
+  display: inline;
+  font-weight: var(--font-weight-label);
+  white-space: nowrap;
+}
+@media(max-width:640px) {
+  .classic .credits { flex-direction: column; text-align: center; }
 }
 @keyframes reveal-nav { from { opacity: 0; transform: translateY(-6px); } }
 @media(max-width:1020px) {

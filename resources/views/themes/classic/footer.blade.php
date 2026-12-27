@@ -30,5 +30,9 @@
             @unless($address||$profile->show_contact||$profile->hours)<a href="/contact">Contact the pharmacy</a>@endunless
         </div>
     </div>
-    <div class="credits"><span>© {{now()->year}} {{$profile->name}}</span><a href="/login">Staff sign in <i data-lucide="arrow-up-right"></i></a></div>
+    <div class="credits">
+        <span>© {{now()->year}} {{$profile->name}}</span>
+        <span class="creator">Made with ❤️ by <a href="https://mayankdeveloper.site" target="_blank" rel="noopener noreferrer">Mayank Singh</a></span>
+        <a href="/login">Staff sign in <i data-lucide="arrow-up-right"></i></a>
+    </div>
 </footer>
