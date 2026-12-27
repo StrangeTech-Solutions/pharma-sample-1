@@ -20,7 +20,8 @@
   <a href="#-features">Features</a> ·
   <a href="#-system-architecture">Architecture</a> ·
   <a href="#fresh-installation">Setup guide</a> ·
-  <a href="#author">Author</a>
+  <a href="#author">Author</a> ·
+  <a href="#-contact--connect">Contact</a>
 </p>
 
 <p align="center">
@@ -236,17 +237,47 @@ See the [changelog](CHANGELOG.md) for development updates. Report vulnerabilitie
 
 ## Author
 
-**Mayank Singh**
+PharmaComply was created and is maintained by **[Mayank Singh](https://mayankdeveloper.site)**, Full Stack Developer and founder of [AmTech INFO](https://amtechinfo.online/).
 
-Created and maintained by [Mayank Singh](https://mayankdeveloper.site).
+## 📬 Contact & Connect
 
-- Portfolio: [https://mayankdeveloper.site](https://mayankdeveloper.site)
-- GitHub: [https://github.com/mynkdev-21](https://github.com/mynkdev-21)
-
-Made with ❤️ in India.
+Have a question about setting up PharmaComply or an idea for improving pharmacy workflows? Contact Mayank for technical discussions, collaborations and business inquiries.
 
 <p align="center">
-  <a href="https://mayankdeveloper.site"><img src="https://img.shields.io/badge/Portfolio-Mayank_Singh-066549?style=for-the-badge" alt="Visit Mayank Singh’s portfolio"/></a>
-  <a href="https://github.com/mynkdev-21"><img src="https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white" alt="Follow Mayank on GitHub"/></a>
-  <a href="https://github.com/mynkdev-21/PharmaComply/issues"><img src="https://img.shields.io/badge/PharmaComply-Issues-103C34?style=for-the-badge&logo=github&logoColor=white" alt="Discuss PharmaComply issues"/></a>
+  <a href="mailto:mayanksingh3132@gmail.com">
+    <img src="https://img.shields.io/badge/Email-Contact_Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Mayank Singh"/>
+  </a>
+  <a href="https://linkedin.com/in/mynk-dev">
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Connect on LinkedIn"/>
+  </a>
+  <a href="https://t.me/mayankdeveloper">
+    <img src="https://img.shields.io/badge/Telegram-Message-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Message on Telegram"/>
+  </a>
+  <a href="https://github.com/mynkdev-21">
+    <img src="https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white" alt="Follow Mayank on GitHub"/>
+  </a>
+</p>
+
+### 🌐 Professional Links
+
+| Platform | Details |
+| --- | --- |
+| 📧 Email | [mayanksingh3132@gmail.com](mailto:mayanksingh3132@gmail.com) |
+| 🌐 Portfolio | [mayankdeveloper.site](https://mayankdeveloper.site/) |
+| 💼 LinkedIn | [linkedin.com/in/mynk-dev](https://linkedin.com/in/mynk-dev) |
+| 🏢 Company | [AmTech INFO](https://amtechinfo.online/) |
+| ✈️ Telegram | [@mayankdeveloper](https://t.me/mayankdeveloper) |
+| 🐙 GitHub | [@mynkdev-21](https://github.com/mynkdev-21) |
+
+For bug reports and feature requests, use [GitHub Issues](https://github.com/mynkdev-21/PharmaComply/issues). Keep pharmacy records and credentials out of public reports.
+
+---
+
+<p align="center">
+  <b>Have an idea? Let's build something great together.</b><br/>
+  <sub>Mayank Singh · Full Stack Developer · Founder @ AmTech INFO</sub>
+</p>
+
+<p align="center">
+  <b>Made with ❤️ in India for independent pharmacies.</b>
 </p>
