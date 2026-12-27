@@ -44,6 +44,9 @@ $social=$medicine?->image?"/asset/medicines/$medicine->id/image":($seo->social_i
 @endif
 <div class="wrap bodycopy">
 @if($article)<article class="story"><h1>{{$section}}</h1><p>{{$article->description}}</p>@if($page==='about'&&$profile->description)<p>{{$profile->description}}</p>@endif</article>@endif
+@if($page==='categories')
+    @include('themes.classic.categories')
+@endif
 @if($page==='medicines'||$medicine||($page==='home' && ($categories->isNotEmpty()||$items->isNotEmpty())))
     @include('themes.classic.catalogue')
 @endif

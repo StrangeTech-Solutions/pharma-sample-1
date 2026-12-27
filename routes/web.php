@@ -40,6 +40,7 @@ Route::middleware(Installed::class)->group(function () {
         });
         Route::get('/', [Admin::class, 'dashboard']);
         Route::match(['get', 'post'], 'account', [Admin::class, 'account']);
+        Route::get('alerts', [Admin::class, 'alerts']);
         Route::get('qr', [Admin::class, 'qr']);
         Route::get('backups', [Backup::class, 'index']);
         Route::get('backups/{id}', [Backup::class, 'download']);

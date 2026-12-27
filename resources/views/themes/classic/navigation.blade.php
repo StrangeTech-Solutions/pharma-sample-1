@@ -9,7 +9,7 @@
             <a href="/" @if($page==='home') aria-current="page" @endif>Home</a>
             <a href="/medicines" @if(($page==='medicines'&&!$category)||$medicine) aria-current="page" @endif>Medicines</a>
             @if($categories->isNotEmpty())
-                <a href="/#categories" @if($page==='medicines'&&$category) aria-current="page" @endif>Categories</a>
+                <a href="/categories" @if($page==='categories'||($page==='medicines'&&$category)) aria-current="page" @endif>Categories</a>
             @endif
             @if($team->isNotEmpty())
                 <a href="/pharmacists" @if($page==='pharmacists') aria-current="page" @endif>Pharmacists</a>

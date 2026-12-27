@@ -34,7 +34,7 @@
 
 PharmaComply is free and open source. Each pharmacy hosts its own website, database and files. The application runs as a single installation without a multi-tenant SaaS service.
 
-> **Development and staging candidate.** Production hosting, Firefox and Safari verification are pending. Review the [known limitations](#known-limitations) before deployment.
+> **Test in staging before deployment.** Production hosting, Firefox and Safari verification are pending. Review the [known limitations](#known-limitations) before deployment.
 
 ### 1. Get the current source
 
@@ -105,8 +105,9 @@ The screenshots use fictional pharmacy records. Visitors can search the director
 
 ### 📦 Inventory and expiry tracking
 
+- Browse public categories at `/categories`. Each count includes only active, visible medicines.
 - Organize medicines by category and receive stock against individual batch numbers.
-- Review low-stock alerts, expired records and upcoming expiries from the dashboard.
+- Open `/admin/alerts` from the dashboard to filter low stock, expired records and upcoming expiries.
 - Correct quantities with a reason and trace movements in the transaction history.
 - Import and export CSV files using the [documented formats](DATABASE.md). Imports append rows, so importing an unchanged export can create duplicates.
 
@@ -192,7 +193,7 @@ Approval belongs to the browser session and expires one hour after first opening
 
 ## Known limitations
 
-This source is a public development candidate without production certification. Hosting on cPanel or a VPS, HTTPS response policies, Firefox and Safari still require verification. Two earlier acceptance checks remain unresolved.
+Stable releases do not imply production certification. Hosting on cPanel or a VPS, HTTPS response policies, Firefox and Safari still require verification. Two earlier acceptance checks remain unresolved.
 
 - **Legacy archive parity** — Older ZIPs predate the current homepage and installer changes. Use the source tree. A newly built archive needs separate staging and checksum verification.
 - **Standalone HTTP hardening** — The local PHP server exposed its runtime header and lacked several security headers. Configure and retest the production server and TLS edge before launch.

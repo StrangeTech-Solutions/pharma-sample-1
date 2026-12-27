@@ -8,14 +8,14 @@
             <strong>Quick links</strong>
             <a href="/">Home</a>
             <a href="/medicines">Medicines</a>
-            @if($categories->isNotEmpty())<a href="/#categories">Categories</a>@endif
+            @if($categories->isNotEmpty() || $pages->contains('slug', 'categories'))<a href="/categories">Categories</a>@endif
             @if($team->isNotEmpty())<a href="/pharmacists">Pharmacists</a>@endif
             <a href="/about">About</a>
             <a href="/contact">Contact</a>
         </nav>
         <nav aria-label="Information">
             <strong>Information</strong>
-            @foreach($pages->whereNotIn('slug',['about','contact']) as $link)
+            @foreach($pages->whereNotIn('slug',['about','contact','categories']) as $link)
                 <a href="/{{$link->slug}}">{{['privacy'=>'Privacy policy','terms'=>'Terms and conditions'][$link->slug]??Str::headline($link->slug)}}</a>
             @endforeach
         </nav>

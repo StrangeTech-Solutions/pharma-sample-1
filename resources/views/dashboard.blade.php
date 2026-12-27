@@ -8,8 +8,8 @@ $total=$stats['Total medicines'];$lowCount=$stats['Low stock'];$ok=$stats['In st
 $parts=[['Adequate',$ok,'teal'],['Low stock',$lowCount,'amber'],['Out of stock',$out,'rose']];
 @endphp
 <div class="metrics">
-@foreach([['Total medicines','pill','blue','medicines'],['In stock','package-check','teal','medicines'],['Low stock','trending-down','amber','#alerts'],['Out of stock','package-x','rose','medicines']] as [$label,$ico,$tone,$link])
-<a class="panel metric {{$tone}}" href="{{str_starts_with($link,'#')?$link:'/admin/'.$link}}"><span class="stamp"><i data-lucide="{{$ico}}"></i></span><span>{{$label}}<strong>{{number_format($stats[$label])}}</strong></span></a>
+@foreach([['Total medicines','pill','blue','medicines'],['In stock','package-check','teal','medicines'],['Low stock','trending-down','amber','alerts?type=low'],['Out of stock','package-x','rose','medicines']] as [$label,$ico,$tone,$link])
+<a class="panel metric {{$tone}}" href="/admin/{{$link}}"><span class="stamp"><i data-lucide="{{$ico}}"></i></span><span>{{$label}}<strong>{{number_format($stats[$label])}}</strong></span></a>
 @endforeach
 </div>
 <div class="columns">
@@ -18,7 +18,7 @@ $parts=[['Adequate',$ok,'teal'],['Low stock',$lowCount,'amber'],['Out of stock',
 <div class="ring" aria-hidden="true" style="--a:{{$ok*100/max($total,1)}}%;--b:{{($ok+$lowCount)*100/max($total,1)}}%;--end:{{$total?'var(--red)':'var(--line)'}}"><div><b>{{$total?round(100*$stats['In stock']/$total).'%':'—'}}</b>In stock</div></div>
 <div class="legend">@foreach($parts as [$l,$v,$tone])<div class="{{$tone}}"><i></i>{{$l}}<b>{{$v}}</b></div>@endforeach</div>
 </div><div class="split foot"><a href="/admin/categories">{{$stats['Categories']}} categories</a><a href="/admin/batches">View inventory <i data-lucide="arrow-right"></i></a></div></section>
-<section class="panel" id="alerts"><div class="split"><h2>Needs attention</h2><span class="tag amber">{{$low->count()+$batches->count()+$licences->count()}} alerts</span></div>
+<section class="panel" id="alerts"><div class="split"><h2>Needs attention</h2><a href="/admin/alerts">View all · {{$low->count()+$batches->count()+$licences->count()}} alerts</a></div>
 <p>Expired or due within 60 days · Low stock at {{$settings->threshold}} units or fewer</p>
 <div class="alerts">
 @foreach($low as $m)<a href="/admin/medicines/{{$m->id}}"><i data-lucide="trending-down"></i>{{$m->name}}<span class="tag amber">{{$m->batches_sum_available}} left</span></a>@endforeach

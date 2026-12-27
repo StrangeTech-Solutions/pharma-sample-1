@@ -27,7 +27,7 @@ class Site
     {
         $pages = E::rows('pages')->get();
         $article = $pages->firstWhere('slug', $page);
-        abort_unless($article || in_array($page, ['home', 'medicines', 'pharmacists']) || $medicine, 404);
+        abort_unless($article || in_array($page, ['home', 'medicines', 'pharmacists', 'categories']) || $medicine, 404);
         $site = E::rows('website')->firstOrFail();
         $profile = E::rows('profile')->firstOrFail();
         $seo = E::rows('seo')->firstOrFail();
@@ -48,7 +48,10 @@ class Site
             });
         }
         $items = $q->orderBy('name')->paginate(12)->withQueryString();
-        $categories = E::rows('categories')->whereIn('id', $this->medicines()->select('category_id'))->get();
+        $categories = E::rows('categories')->whereIn('id', $this->medicines()->select('category_id'))
+            ->when($page === 'categories', fn ($query) => $query->addSelect([
+                'medicine_count' => $this->medicines()->selectRaw('COUNT(*)')->whereColumn('category_id', 'categories.id'),
+            ])->orderBy('name'))->get();
         $theme = E::rows('theme')->value('name');
         if (config("themes.$theme.version") !== 1 || ! view()->exists("themes.$theme.site")) {
             $theme = 'classic';
@@ -80,7 +83,7 @@ class Site
     public function map()
     {
         $base = rtrim(view()->shared('settings')->public_url, '/');
-        $urls = ['', 'medicines', 'pharmacists', ...E::rows('pages')->pluck('slug')];
+        $urls = array_unique(['', 'medicines', 'pharmacists', 'categories', ...E::rows('pages')->pluck('slug')]);
         foreach ($this->medicines()->cursor() as $m) {
             $urls[] = 'medicines/'.$m->id.'/'.(Str::slug($m->name) ?: 'item');
         }

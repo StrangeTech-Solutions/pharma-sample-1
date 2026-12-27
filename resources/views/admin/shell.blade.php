@@ -11,9 +11,6 @@
 <div class="section">{{$section}}</div>
 @foreach($links as $path=>[$label,$icon])
 <a href="/admin{{$path?'/'.$path:''}}" aria-label="{{$label}}" title="{{$label}}" @if($key===$path) aria-current="page" @endif><i data-lucide="{{$icon}}"></i><span>{{$label}}</span></a>
-@if($path==='batches')
-<a href="/admin#alerts" title="Expiry and low stock" aria-label="Expiry and low stock"><i data-lucide="calendar-clock"></i><span>Expiry &amp; low stock</span></a>
-@endif
 @endforeach
 @endforeach</nav>
 <form method="post" action="/admin/logout">@csrf<button aria-label="Sign out" title="Sign out" class="plain"><i data-lucide="log-out"></i><span>Sign out</span></button></form>

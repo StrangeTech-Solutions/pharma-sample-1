@@ -20,19 +20,36 @@ class Admin
 {
     const READ = ['transactions', 'activity'];
 
-    public function dashboard()
+    private function alertData(): array
     {
         $date = today()->toDateString();
         $soon = today()->addDays(60)->toDateString();
         $medicines = E::rows('medicines')->select('id', 'name')->withSum(['batches' => fn ($q) => $q->where('expires', '>', $date)], 'available')->get();
+        $batches = Batch::where('available', '>', 0)->where('expires', '<=', $soon)->orderBy('expires')->get();
+        $licences = E::rows('licences')->where('expires', '<=', $soon)->orderBy('expires')->get();
+        $low = $medicines->filter(fn ($m) => $m->batches_sum_available > 0 && $m->batches_sum_available <= view()->shared('settings')->threshold)->sortBy('batches_sum_available');
+
+        return compact('medicines', 'low', 'batches', 'licences');
+    }
+
+    public function alerts(Request $request)
+    {
+        $data = $this->alertData();
+        $filter = $request->query('type', 'all');
+        abort_unless(in_array($filter, ['all', 'low', 'expiry'], true), 404);
+        $names = $data['medicines']->pluck('name', 'id');
+
+        return view('alerts', $data + compact('filter', 'names'));
+    }
+
+    public function dashboard()
+    {
+        ['medicines' => $medicines, 'low' => $low, 'batches' => $batches, 'licences' => $licences] = $this->alertData();
         $stock = $medicines->map(fn ($m) => (int) $m->batches_sum_available);
         $profile = E::rows('profile')->first();
-        $stats = ['Total medicines' => $stock->count(), 'In stock' => $stock->filter()->count(), 'Out of stock' => $stock->filter(fn ($n) => ! $n)->count(), 'Low stock' => $stock->filter(fn ($n) => $n > 0 && $n <= view()->shared('settings')->threshold)->count(), 'Categories' => E::rows('categories')->count(), 'Profile complete' => round(100 * count(array_filter($profile->getAttributes(), fn ($v) => ! is_null($v))) / count($profile->getAttributes())).'%'];
-        $batches = Batch::where('available', '>', 0)->where('expires', '<=', $soon)->orderBy('expires')->get();
-        $licences = E::rows('licences')->where('expires', '<=', $soon)->get();
+        $stats = ['Total medicines' => $stock->count(), 'In stock' => $stock->filter()->count(), 'Out of stock' => $stock->filter(fn ($n) => ! $n)->count(), 'Low stock' => $low->count(), 'Categories' => E::rows('categories')->count(), 'Profile complete' => round(100 * count(array_filter($profile->getAttributes(), fn ($v) => ! is_null($v))) / count($profile->getAttributes())).'%'];
         $last = E::rows('transactions')->max('created_at');
 
-        $low = $medicines->filter(fn ($m) => $m->batches_sum_available > 0 && $m->batches_sum_available <= view()->shared('settings')->threshold)->sortBy('batches_sum_available');
         $recent = E::rows('transactions')->latest('id')->limit(6)->get();
         $numbers = Batch::whereKey($recent->pluck('batch_id'))->pluck('number', 'id');
 

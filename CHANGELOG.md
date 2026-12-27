@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased development changes since 1.0.0-rc.2
+## 1.0.1
+
+- Open Expiry & Low Stock in a dedicated admin page with filters for stock and expiry alerts. The dashboard low-stock card opens the filtered list.
+- Open Categories from the public header and footer. Each category shows its published medicine count and links to the filtered catalogue.
+- Cover access control, expiry boundaries and private catalogue records with regression tests. No database migrations are required.
+
+## 1.0.0
 
 - Serve the individual pharmacy at the root and redirect the legacy pharmacy URL. Keep catalogue, staff, licence and contact visibility under administrator control.
 - Refine the mobile storefront, search, inventory screens, dashboard, light and dark themes and seven-step installer.
