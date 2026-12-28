@@ -21,12 +21,13 @@ class Compliance
 
     public static function validateInspectionPdf(string $bytes): void
     {
-        $decodedNames = preg_replace_callback('/#([0-9a-f]{2})/i', fn ($m) => chr(hexdec($m[1])), $bytes);
-        if (! preg_match('/\A%PDF-[12]\.\d/', $bytes) || ! preg_match('/startxref\s+([0-9]+)\s+%%EOF\s*\z/', $bytes, $offset)
-            || (int) $offset[1] >= strlen($bytes)
-            || ! preg_match('/\A(?:xref\b|\d+\s+\d+\s+obj\b)/', substr($bytes, (int) $offset[1], 64))
-            || preg_match('~/(JavaScript|JS|Launch|EmbeddedFiles?|OpenAction|RichMedia|AA|Encrypt|ObjStm|XFA|SubmitForm)\b|<\?php~i', $decodedNames)) {
-            throw ValidationException::withMessages(['document' => 'Choose a static PDF without active content or attachments.']);
+        // Check the final revision's byte offset without interpreting any stream content.
+        $start = strrpos($bytes, 'startxref');
+        if (strlen($bytes) > 4 * 1024 * 1024 || ! preg_match('/\A%PDF-[12]\.\d[ \t]*[\r\n]/', $bytes)
+            || $start === false || ! preg_match('/\Gstartxref\s+(\d+)\s+%%EOF\s*\z/', $bytes, $match, 0, $start)
+            || ($offset = (int) $match[1]) >= $start
+            || ! preg_match('/\G(?<=\s)(?:xref\s+\d+\s+\d+\s+\d{10}\s+\d{5}\s+[fn]\b|[1-9]\d*\s+\d+\s+obj\b\s*<<)/', $bytes, offset: $offset)) {
+            throw ValidationException::withMessages(['document' => 'Choose a PDF with a valid header, cross-reference offset and end marker (maximum 4 MiB).']);
         }
     }
 

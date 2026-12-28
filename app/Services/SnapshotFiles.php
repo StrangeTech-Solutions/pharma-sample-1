@@ -55,8 +55,6 @@ final class SnapshotFiles
             }
         } elseif ((new \finfo(FILEINFO_MIME_TYPE))->buffer($bytes) !== 'application/pdf') {
             throw new UnexpectedValueException;
-        } elseif ($type === 'inspection') {
-            Compliance::validateInspectionPdf($bytes);
         }
     }
 

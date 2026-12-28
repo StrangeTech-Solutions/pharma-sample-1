@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Reject invalid public and admin medicine filters with HTTP 422 before querying or rendering the list.
+
+- Respect client addresses only from configured proxy IPs and CIDRs. Apply separate login limits per email and IP pair and per IP.
+
+- Revoke other administrator sessions on password changes. Keep the current login and preserve other sessions after profile-only edits. Sessions created before this update require one new login.
+
+- Check inspection PDF file type, size, header, cross-reference offset and end marker without an external parser. Upload only trusted files. Active content is not scanned. Backups verify file integrity independently of upload checks.
+
 ## v1.1.0-rc.1 QA Revision 1 · Staging candidate
 
 Stable v1.1.0 remains pending. See the [QA readiness report](docs/compliance/RELEASE-READINESS.md) and [staging acceptance report](docs/compliance/STAGING-ACCEPTANCE-QA1.md).

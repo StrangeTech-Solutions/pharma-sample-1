@@ -1,5 +1,5 @@
 <form class="panel gridform" method="post" enctype="multipart/form-data" data-busy="Uploading…">@csrf
-<div class="wide"><h2>Private document</h2><p>Static PDF only · 4 MB maximum. Scan files for malware before upload or opening.</p></div>
+<div class="wide"><h2>Private document</h2><p>PDF only · 4 MiB maximum. Upload only trusted PDFs. PharmaComply does not scan for active content or malware. Scan files separately before opening.</p></div>
 <label>Inspection date<input type="date" name="inspected_on" max="{{today()->toDateString()}}" required></label>
 <label>Document type<select name="kind">@foreach(App\Http\Controllers\ComplianceAdmin::TYPES as $type)<option>{{$type}}</option>@endforeach</select></label>
 <label>Follow-up<select name="status">@foreach(App\Http\Controllers\ComplianceAdmin::FOLLOW as $status)<option>{{$status}}</option>@endforeach</select></label>

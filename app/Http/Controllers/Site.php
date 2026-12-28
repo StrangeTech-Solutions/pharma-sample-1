@@ -73,6 +73,10 @@ class Site
 
     public function show($page = 'home', $medicine = null)
     {
+        abort_if(validator(request()->all(), [
+            'q' => 'nullable|string|max:120',
+            'category_id' => 'nullable|integer',
+        ])->fails(), 422, 'Invalid medicine filters.');
         $pages = E::rows('pages')->get();
         $config = C::settings();
         $special = in_array($page, ['drug-licences', 'weekly-stock', 'price-list'], true);
