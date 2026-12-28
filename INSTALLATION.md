@@ -1,6 +1,8 @@
 # Installation and updates
 
-## Upgrading to 1.1.0-rc.1
+## Upgrading to 1.1.0-rc.2
+
+This candidate is for staging only. Administrators must sign in again once after upgrading. Behind a reverse proxy, configure `TRUSTED_PROXIES` as described below before testing login limits.
 
 Use the matching candidate source or prepared package. The public main archive may differ. Test on a copy first. Stop writes and take a restorable full database and private storage backup. Preserve the installer lock and key. Check for existing public CMS pages named `price-list`, `weekly-stock` or `drug-licences`. Review their content as they now share addresses with disclosures.
 
