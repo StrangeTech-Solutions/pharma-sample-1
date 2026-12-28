@@ -10,7 +10,7 @@ Use `dist/PharmaComply-v1.1.0-rc.1-qa.1.zip` with the accompanying SHA-256 file.
 8c62f3255008b3befd1cb06eea0756e8148a6a8ef8071cfef9965e2506c46c7d
 ```
 
-Production dependencies and compiled assets are bundled. ZIP integrity and checksum passed. Extracted application, views, migrations, configuration, public assets and routes matched the workspace. A filename check found no installed environment file, installer approval, demo password file, SQL dump, session data or private uploads. The historical product download path is unchanged. Use the named candidate archive for this evaluation. Screenshots and this report are repository evidence outside the installer.
+Production dependencies and compiled assets are bundled. ZIP integrity and checksum passed. Extracted application, views, migrations, configuration, public assets and routes matched the workspace. A filename check found no installed environment file, installer approval, demo password file, SQL dump, session data or private uploads. Use the named candidate archive for this evaluation. Screenshots and this report are repository evidence outside the installer.
 
 Read the [installation and upgrade steps](../../INSTALLATION.md), [changelog](../../CHANGELOG.md), [operator guide](COMPLIANCE-USER-GUIDE.md), [publication guide](PUBLIC-DISCLOSURE-GUIDE.md) and [privacy guidance](SECURITY-AND-PRIVACY.md). Back up the entire database and private file storage before upgrading. Use this QA build for version 2 snapshots. The unchanged original rc.1 ZIP still has pharmacy-only snapshots. For rollback use a tested full backup and matching application files.
 
