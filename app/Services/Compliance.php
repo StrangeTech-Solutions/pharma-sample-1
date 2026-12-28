@@ -21,12 +21,8 @@ class Compliance
 
     public static function validateInspectionPdf(string $bytes): void
     {
-        $decodedNames = preg_replace_callback('/#([0-9a-f]{2})/i', fn ($m) => chr(hexdec($m[1])), $bytes);
-        if (! preg_match('/\A%PDF-[12]\.\d/', $bytes) || ! preg_match('/startxref\s+([0-9]+)\s+%%EOF\s*\z/', $bytes, $offset)
-            || (int) $offset[1] >= strlen($bytes)
-            || ! preg_match('/\A(?:xref\b|\d+\s+\d+\s+obj\b)/', substr($bytes, (int) $offset[1], 64))
-            || preg_match('~/(JavaScript|JS|Launch|EmbeddedFiles?|OpenAction|RichMedia|AA|Encrypt|ObjStm|XFA|SubmitForm)\b|<\?php~i', $decodedNames)) {
-            throw ValidationException::withMessages(['document' => 'Choose a static PDF without active content or attachments.']);
+        if (! InspectionPdf::accepts($bytes)) {
+            throw ValidationException::withMessages(['document' => 'Choose a readable static PDF within inspection limits. If this persists, ask the host to check qpdf.']);
         }
     }
 

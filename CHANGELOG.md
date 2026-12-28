@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Validate inspection PDFs with qpdf, including compressed objects. Ignore incidental image bytes and reject unreadable files, encrypted documents and active PDF names.
+
 ## v1.1.0-rc.1 QA Revision 1 · Staging candidate
 
 Stable v1.1.0 remains pending. See the [QA readiness report](docs/compliance/RELEASE-READINESS.md) and [staging acceptance report](docs/compliance/STAGING-ACCEPTANCE-QA1.md).
