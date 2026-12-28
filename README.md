@@ -10,7 +10,11 @@ PharmaComply is a self-hosted Laravel application for one pharmacy to manage med
 
 ## Release status
 
-**v1.1.0-rc.2 is a pre-release for staging only.** Stable v1.1.0 is pending. Install dependencies from the lockfile when using the GitHub source archive. Review the [changelog](CHANGELOG.md) and [known limitations](#known-limitations) before deployment.
+**[v1.0.2](https://github.com/mynkdev-21/PharmaComply/releases/tag/v1.0.2) is the current stable release.** For this version, use the [v1.0.2 README](https://github.com/mynkdev-21/PharmaComply/blob/v1.0.2/README.md) and [v1.0.2 installation guide](https://github.com/mynkdev-21/PharmaComply/blob/v1.0.2/INSTALLATION.md).
+
+**This README covers 1.1.** The `main` branch currently carries [v1.1.0-rc.2](https://github.com/mynkdev-21/PharmaComply/releases/tag/v1.1.0-rc.2), a pre-release for staging only. The compliance workspace, price lists and inspection records are available only in 1.1.
+
+Install dependencies from the lockfile when using the GitHub source archive. Review the [changelog](CHANGELOG.md) and [known limitations](#known-limitations) before deployment.
 
 The QA and staging reports, checksum, browser results and recovery measurements below apply only to the v1.1.0-rc.1 QA Revision 1 package. They do not establish readiness for rc.2.
 
@@ -55,10 +59,23 @@ These examples use fictional pharmacy records. Navigation and available controls
 
 ## Quick start
 
-For local testing, prepare an empty database and use fictional records. The repository includes compiled frontend assets.
+**Stable (v1.0.2)**
 
 ```sh
-git clone https://github.com/mynkdev-21/PharmaComply.git
+git clone --branch v1.0.2 --single-branch https://github.com/mynkdev-21/PharmaComply.git
+```
+
+Continue with the [v1.0.2 installation guide](https://github.com/mynkdev-21/PharmaComply/blob/v1.0.2/INSTALLATION.md).
+
+**Staging only (v1.1.0-rc.2)**
+
+```sh
+git clone --branch v1.1.0-rc.2 --single-branch https://github.com/mynkdev-21/PharmaComply.git
+```
+
+Clone `main` only for development. To test the 1.1 candidate locally, prepare an empty database and use fictional records. The repository includes compiled frontend assets.
+
+```sh
 cd PharmaComply
 composer install --no-dev --optimize-autoloader
 composer check-platform-reqs --no-dev

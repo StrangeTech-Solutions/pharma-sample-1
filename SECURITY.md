@@ -2,7 +2,7 @@
 
 ## Responsible disclosure
 
-Security fixes currently target the development branch `main`. Historical candidates and ZIP archives have no maintained security branch. Review the [changelog](CHANGELOG.md) and retest updates in staging.
+Security fixes are available on `1.0.x` (current stable) and `main` (1.1 pre-release). Support for `1.0.x` ends when stable v1.1.0 is released. Historical candidates and ZIP archives have no maintained security branch. Review the [changelog](CHANGELOG.md) and retest updates in staging.
 
 Use **Security → Report a vulnerability** on GitHub if private reporting is available. Otherwise contact the maintainer privately through a published contact method on [the owner profile](https://github.com/mynkdev-21). If none is listed, ask for a private channel in a public issue without describing the vulnerability.
 
