@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 root=$PWD
-name=PharmaComply-v1.1.0-rc.1-qa.1.zip
+name=PharmaComply-v1.1.0-rc.2.zip
 for file in "dist/$name" "dist/$name.sha256"; do
   if [[ -e "$file" || -L "$file" ]]; then
     echo "Preserve or move the existing $file before building again." >&2

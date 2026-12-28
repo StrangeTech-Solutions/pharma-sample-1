@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## v1.1.0-rc.2 — 2026-12-29
+
+- Update egulias/email-validator, league/commonmark and masterminds/html5 for security fixes.
+- Add Linux CI for PHP 8.2 and 8.3 with MySQL 8, including installer coverage, Pint and Composer audit.
+- Rewrite the README, retire the obsolete 1.0.0-rc.2 ZIP and checksum download endpoint, and upgrade actions/checkout to v7 (PR #2).
+
 - Reject invalid public and admin medicine filters with HTTP 422 before querying or rendering the list.
 
 - Respect client addresses only from configured proxy IPs and CIDRs. Apply separate login limits per email and IP pair and per IP.

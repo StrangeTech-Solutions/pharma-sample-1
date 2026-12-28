@@ -10,7 +10,9 @@ PharmaComply is a self-hosted Laravel application for one pharmacy to manage med
 
 ## Release status
 
-**v1.1.0-rc.1 QA Revision 1 is a release candidate for staging.** Stable v1.1.0 is pending. The [main branch](https://github.com/mynkdev-21/PharmaComply) includes subsequent fixes. Its source archive differs from the QA package tested with bundled dependencies. Review the [changelog](CHANGELOG.md) and [known limitations](#known-limitations) before deployment.
+**v1.1.0-rc.2 is a pre-release for staging only.** Stable v1.1.0 is pending. Install dependencies from the lockfile when using the GitHub source archive. Review the [changelog](CHANGELOG.md) and [known limitations](#known-limitations) before deployment.
+
+The QA and staging reports, checksum, browser results and recovery measurements below apply only to the v1.1.0-rc.1 QA Revision 1 package. They do not establish readiness for rc.2.
 
 ## Contents
 
@@ -107,8 +109,8 @@ The original signed Uttar Pradesh Food Safety and Drug Administration (UP FSDA) 
 
 ## Known limitations
 
-- A 38 MiB encrypted backup containing 17 PDFs exhausted PHP memory at 64 MiB and 128 MiB. Recovery passed at 256 MiB for that fixture. Larger backups can require more memory. Test representative data on the intended host.
-- cPanel/shared hosting and native Safari validation remain pending. The tested local Chrome, Firefox and Playwright WebKit flows passed. Apache required additional server configuration for security headers. Verify HTTPS and response headers on the target domain.
+- In rc.1 QA Revision 1, a 38 MiB encrypted backup containing 17 PDFs exhausted PHP memory at 64 MiB and 128 MiB. Recovery passed at 256 MiB for that fixture. Larger backups can require more memory. Test representative data on the intended host.
+- Live Cloudflare and Nginx deployments, cPanel/shared hosting and native Safari validation remain pending. In rc.1 QA Revision 1, the tested local Chrome, Firefox and Playwright WebKit flows passed. Apache required additional server configuration for security headers. Verify HTTPS and response headers on the target domain.
 - Upload only trusted inspection PDFs. Basic file checks do not scan for active content or malware. Scan files separately before opening.
 - Historical ZIPs predate current changes. Verify each package independently. See the [QA staging report](https://github.com/mynkdev-21/PharmaComply/blob/main/docs/compliance/STAGING-ACCEPTANCE-QA1.md) for the tested configuration.
 
@@ -123,7 +125,7 @@ The original signed Uttar Pradesh Food Safety and Drug Administration (UP FSDA) 
 | [Data and CSV formats](DATABASE.md) | Inventory fields and imports |
 | [Theme development](THEME-DEVELOPMENT.md) | Customizing the public interface |
 | [Security and recovery](SECURITY.md) | Private reporting, backups and host migration |
-| [QA readiness](https://github.com/mynkdev-21/PharmaComply/blob/main/docs/compliance/RELEASE-READINESS.md) | Candidate checksum and verification evidence |
+| [QA readiness](https://github.com/mynkdev-21/PharmaComply/blob/main/docs/compliance/RELEASE-READINESS.md) | rc.1 QA Revision 1 checksum and verification evidence |
 
 ## Development
 
