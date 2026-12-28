@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Revoke other administrator sessions on password changes. Keep the current login and preserve other sessions after profile-only edits. Sessions created before this update require one new login.
+
 - Validate inspection PDFs with qpdf, including compressed objects. Ignore incidental image bytes and reject unreadable files, encrypted documents and active PDF names.
 
 ## v1.1.0-rc.1 QA Revision 1 · Staging candidate
