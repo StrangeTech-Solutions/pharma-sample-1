@@ -21,8 +21,13 @@ class Compliance
 
     public static function validateInspectionPdf(string $bytes): void
     {
-        if (! InspectionPdf::accepts($bytes)) {
-            throw ValidationException::withMessages(['document' => 'Choose a readable static PDF within inspection limits. If this persists, ask the host to check qpdf.']);
+        // Check the final revision's byte offset without interpreting any stream content.
+        $start = strrpos($bytes, 'startxref');
+        if (strlen($bytes) > 4 * 1024 * 1024 || ! preg_match('/\A%PDF-[12]\.\d[ \t]*[\r\n]/', $bytes)
+            || $start === false || ! preg_match('/\Gstartxref\s+(\d+)\s+%%EOF\s*\z/', $bytes, $match, 0, $start)
+            || ($offset = (int) $match[1]) >= $start
+            || ! preg_match('/\G(?<=\s)(?:xref\s+\d+\s+\d+\s+\d{10}\s+\d{5}\s+[fn]\b|[1-9]\d*\s+\d+\s+obj\b\s*<<)/', $bytes, offset: $offset)) {
+            throw ValidationException::withMessages(['document' => 'Choose a PDF with a valid header, cross-reference offset and end marker (maximum 4 MiB).']);
         }
     }
 

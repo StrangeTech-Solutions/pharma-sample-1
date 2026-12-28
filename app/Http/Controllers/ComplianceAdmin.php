@@ -148,7 +148,7 @@ class ComplianceAdmin
     public function upload(Request $r)
     {
         $values = $r->validate(['inspected_on' => 'required|date_format:Y-m-d|before_or_equal:today', 'kind' => ['required', Rule::in(self::TYPES)], 'notes' => 'nullable|string|max:3000', 'status' => ['required', Rule::in(self::FOLLOW)],
-            'document' => 'required|file|mimes:pdf|extensions:pdf|max:4096']);
+            'document' => 'required|file|max:4096|extensions:pdf|mimetypes:application/pdf']);
         $file = $values['document'];
         unset($values['document']);
         $bytes = $file->get();

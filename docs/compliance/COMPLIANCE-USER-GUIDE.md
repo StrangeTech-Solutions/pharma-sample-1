@@ -32,6 +32,6 @@ Confirm pack units, taxes, applicability and actual amounts with the pharmacy. I
 
 ## Inspection and records
 
-Use **Inspection reports** for a static PDF report, notice or correspondence. Record the actual date, notes and follow-up. Expand the entry to download privately, edit follow-up and see related events. Use **Compliance history** to find events by action or record. Each entry includes the administrator ID, server time and applicable changes. The interface offers no audit edit or delete action.
+Use **Inspection reports** for a trusted PDF report, notice or correspondence. Record the actual date, notes and follow-up. Expand the entry to download privately, edit follow-up and see related events. Use **Compliance history** to find events by action or record. Each entry includes the administrator ID, server time and applicable changes. The interface offers no audit edit or delete action.
 
 Before deployment consult the regulatory mapping and privacy guide. Do not import inspection documents as ordinary media or use the private archive as a public file store.

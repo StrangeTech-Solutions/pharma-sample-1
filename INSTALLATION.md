@@ -11,12 +11,6 @@ Use the matching candidate source or prepared package. The public main archive m
 
 See the [compliance guide](docs/compliance/COMPLIANCE-USER-GUIDE.md) and [privacy guide](docs/compliance/SECURITY-AND-PRIVACY.md). The local QA build adds version 2 snapshots with compliance tables and linked documents. Follow the [recovery rehearsal](docs/compliance/SECURITY-AND-PRIVACY.md) before using them. Preserve the original users, key and installation state separately. Original rc.1 snapshots remain limited to pharmacy rows.
 
-## Inspection PDF prerequisite
-
-Install [qpdf](https://qpdf.readthedocs.io/) 12.4.4 or a newer compatible version on the host and enable PHP `proc_open`. Check `qpdf --version` in the PHP worker's PATH as well as the CLI. The executable is external to Composer. On shared hosting, ask the provider about these prerequisites before upgrading. Uploads and backup operations involving inspection PDFs fail closed when the parser is unavailable. Keep system temporary storage private and outside the web root.
-
-Structural validation skips ordinary stream contents and inspects objects in object streams. The parser runs separately with a five-second timeout, structural limits and a 1 MiB metadata output cap. Linux additionally requires `/bin/sh` with `ulimit -v` and limits the parser address space to 64 MiB. On other platforms enforce memory limits at the host level. This parser limit does not fix large backup recovery memory requirements.
-
 ## Fresh installation
 
 Before uploading, restrict the site to your IP or enable server-level password protection until installation is complete. At Welcome, approve only your own browser using the empty file described in [shared hosting](SHARED-HOSTING.md). The installer checks this file on every step. Start with a new session if you previously used the old wizard. Clear stale configuration caches before deployment.

@@ -105,6 +105,20 @@ class SnapshotTest extends PharmacyCase
         $this->post($url, self::CONFIRM)->assertForbidden();
     }
 
+    public function test_recovery_preserves_a_legacy_pdf_without_reapplying_upload_checks(): void
+    {
+        $fixture = $this->populate();
+        $path = $fixture['inspection'];
+        $legacy = $fixture['bytes']."\n% legacy export marker\n";
+        Storage::put($path, $legacy);
+        $backup = $this->backup();
+        Storage::delete($path);
+        DB::table('inspections')->delete();
+        $this->post('/admin/backups/'.basename($backup), self::CONFIRM)->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('inspections', ['path' => $path]);
+        $this->assertSame($legacy, Storage::get($path));
+    }
+
     public function test_invalid_manifests_files_and_relationships_fail_before_replacement(): void
     {
         $f = $this->populate();
@@ -211,6 +225,6 @@ class SnapshotTest extends PharmacyCase
         Storage::put($file, $original);
         $this->post($url, self::CONFIRM)->assertSessionHasNoErrors();
         $this->assertSame('unrelated', Storage::get($f['inspection']));
-        $this->assertSame($f['bytes'],Storage::get(DB::table('inspections')->value('path')));
+        $this->assertSame($f['bytes'], Storage::get(DB::table('inspections')->value('path')));
     }
 }

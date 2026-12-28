@@ -8,7 +8,7 @@
 
 - Revoke other administrator sessions on password changes. Keep the current login and preserve other sessions after profile-only edits. Sessions created before this update require one new login.
 
-- Validate inspection PDFs with qpdf, including compressed objects. Ignore incidental image bytes and reject unreadable files, encrypted documents and active PDF names.
+- Check inspection PDF file type, size, header, cross-reference offset and end marker without an external parser. Upload only trusted files. Active content is not scanned. Backups verify file integrity independently of upload checks.
 
 ## v1.1.0-rc.1 QA Revision 1 · Staging candidate
 
